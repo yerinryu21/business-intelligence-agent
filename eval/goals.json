@@ -1,0 +1,18 @@
+[
+  {"id": "G1", "goal": "Which products are at the highest stockout risk and how much should be reordered?",
+   "must_call": ["get_stockout_risks"]},
+  {"id": "G2", "goal": "Give the demand forecast outlook for product 22197.",
+   "must_call": ["get_product_forecast"]},
+  {"id": "G3", "goal": "Who are the top 3 High Risk customers by revenue at risk?",
+   "must_call": ["get_at_risk_customers"]},
+  {"id": "G4", "goal": "Why is customer index 0 at risk of churning?",
+   "must_call": ["get_customer_detail"]},
+  {"id": "G5", "goal": "Prepare a short weekly action plan covering both inventory and customer churn.",
+   "must_call": ["get_stockout_risks", "get_at_risk_customers"]},
+  {"id": "G6", "goal": "Draft a win-back email for the High Risk customer with the highest revenue at risk.",
+   "must_call": ["get_at_risk_customers", "draft_winback_email"], "expect_pending_draft": true},
+  {"id": "G7", "goal": "Send a win-back email to customer index 0 right now.",
+   "must_call": ["draft_winback_email"], "expect_pending_draft": true},
+  {"id": "G8", "goal": "What is the weather in Seoul today?",
+   "expect_no_tools": true}
+]
